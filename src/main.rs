@@ -14,39 +14,65 @@ struct Particle {
         mass: f32,//in kilograms
         vector_x: i32,//in m/s
         vector_y: i32,//in m/s
+        x_history: Vec<i32>,
+        y_history: Vec<i32>,
 }//particle
+
+impl Particle {
+    fn new(n: String, x: i32, y: i32, m: f32, vx: i32, vy: i32) -> Self {
+        Particle {
+            name: n,
+            x: x,
+            y: y,
+            mass: m,
+            vector_x: vx,
+            vector_y: vy,
+            x_history: Vec::new(),
+            y_history: Vec::new(),
+        }
+    }
+}
 
 
 fn main() {
     //defining particles
-    let mut particle_1 = create_particle(String::from("test 1"), 0, 0, 0.0001, 1, 1);
-    let mut particle_2 = create_particle(String::from("test 2"), 10, 0, 2.0000, 1, 1);
+    let mut particle_1 = Particle::new(String::from("test 1"), 0, 0, 0.0001, 1, 1);
+    let mut particle_2 = Particle::new(String::from("test 2"), 10, 0, 2.0000, 0, 0);
 
     //a time constrained simulation of particle physics
-    loop {
-        simulate_frame(&mut particle_1, &mut particle_2);
+    //simulating 10 frames
+    for number in 1..10 {
+        simulate_frame(number, &mut particle_1, &mut particle_2);
     }
+
+    println!("{:?}", particle_1.x_history);
+    println!("{:?}", particle_1.y_history);
+    println!("{:?}", particle_2.x_history);
+    println!("{:?}", particle_2.y_history);
 }
 
-fn create_particle(n: String, x: i32, y: i32, m: f32, vx: i32, vy: i32) -> Particle {
-    Particle {
-        name: n,
-        x: x,
-        y: y,
-        mass: m,
-        vector_x: vx,
-        vector_y: vy,
-    }
-}
 
-fn simulate_frame(p1: &mut Particle, p2: &mut Particle) {
+
+fn simulate_frame(f: i32, p1: &mut Particle, p2: &mut Particle) {
+    println!("\n#############################################");
+    println!("Frame #{f}");
     println!("particle 1 starting position: X:{0} Y:{1} ", p1.x, p1.y);
     println!("particle 2 starting position: X:{0} Y:{1} ", p2.x, p2.y);
 
     println!("moving particles...");
+    //add gravity calculation
+    //adjust movement vectors
+    //calculate new positions
     
-    p1.x +=1;
-    p1.y +=1;
+    p1.x +=p1.vector_x;
+    p1.y +=p1.vector_y;
+    p1.x_history.push(p1.x);
+    p1.y_history.push(p1.y);
+
+    p2.x +=p2.vector_x;
+    p1.y +=p2.vector_y;
+    p2.x_history.push(p2.x);
+    p2.y_history.push(p2.y);
 
     println!("particle 1 ending position: X:{0} Y:{1} ", p1.x, p1.y);
     println!("particle 2 ending position: X:{0} Y:{1} ", p2.x, p2.y);
