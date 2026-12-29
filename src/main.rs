@@ -42,6 +42,7 @@ fn main() {
     //a time constrained simulation of particle physics
     //simulating 10 frames
     for number in 1..10 {
+        //add timing constraints to simulate seconds relative to calculations
         simulate_frame(number, &mut particle_1, &mut particle_2);
     }
 
@@ -64,6 +65,8 @@ fn simulate_frame(f: i32, p1: &mut Particle, p2: &mut Particle) {
     //adjust movement vectors
     //calculate new positions
     
+    // f_g = -G(Mm/R^2)
+
     p1.x +=p1.vector_x;
     p1.y +=p1.vector_y;
     p1.x_history.push(p1.x);
