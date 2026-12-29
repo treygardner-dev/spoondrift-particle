@@ -56,8 +56,8 @@ fn main() {
 fn simulate_frame(f: i32, p1: &mut Particle, p2: &mut Particle) {
     println!("\n#############################################");
     println!("Frame #{f}");
-    println!("particle 1 starting position: X:{0} Y:{1} ", p1.x, p1.y);
-    println!("particle 2 starting position: X:{0} Y:{1} ", p2.x, p2.y);
+    println!("{} starting position: X:{} Y:{} ", p1.name, p1.x, p1.y);
+    println!("{} starting position: X:{} Y:{} ", p2.name, p2.x, p2.y);
 
     println!("moving particles...");
     //add gravity calculation
@@ -74,6 +74,6 @@ fn simulate_frame(f: i32, p1: &mut Particle, p2: &mut Particle) {
     p2.x_history.push(p2.x);
     p2.y_history.push(p2.y);
 
-    println!("particle 1 ending position: X:{0} Y:{1} ", p1.x, p1.y);
-    println!("particle 2 ending position: X:{0} Y:{1} ", p2.x, p2.y);
+    println!("{} ending position: X:{} Y:{} ",p1.name, p1.x, p1.y);
+    println!("{} ending position: X:{} Y:{} ",p2.name, p2.x, p2.y);
 }
